@@ -13,5 +13,9 @@ Inspired by my grandfather and a desire to help keep Ladino alive for future gen
 ## Download
 [Download Learn Ladino on the App Store](https://apps.apple.com/us/app/learn-ladino/id6805257679)
 
+## Recognition
+**Silver Knight Award Nominee – World Languages**
+Recognized for work in Ladino language preservation through the development of Learn Ladino, an educational app designed to help preserve and share the language with future generations.
+
 ## About
 Developed by Adin Cuenca-Wertheimer as a cultural preservation project focused on making Ladino more accessible to new learners.
