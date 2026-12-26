@@ -1,15 +1,7 @@
-// ─────────────────────────────────────────────
-// DATA — Ladino (Judeo-Spanish)
-// Spelling follows the common phonetic style (Aki Yerushalayim-style):
-// k for c/qu, s for soft c/z, ny for ñ, ll → y, no stress accents.
-// ─────────────────────────────────────────────
+// Spelling follows the common phonetic style (Aki Yerushalayim-style): k for c/qu, s for soft c/z, ny for ñ, ll → y, no stress accents.
+
 const vocab = {
-  water: 'agua', apple: 'mansana', book: 'livro', tired: 'kansado',
-  cat: 'gato', dog: 'perro', house: 'kaza', food: 'komida',
-  happy: 'kontente', friend: 'amigo', school: 'eskola', car: 'araba',
-  love: 'amor', moon: 'luna', sun: 'sol', music: 'muzika',
-  fire: 'fuego', milk: 'leche', bread: 'pan', chair: 'siya',
-  window: 'ventana', flower: 'flor', bird: 'pasharo', dream: 'sonyo'
+  water: 'agua', apple: 'mansana', book: 'livro', tired: 'kansado', cat: 'gato', dog: 'perro', house: 'kaza', food: 'komida', happy: 'kontente', friend: 'amigo', school: 'eskola', car: 'araba', love: 'amor', moon: 'luna', sun: 'sol', music: 'muzika', fire: 'fuego', milk: 'leche', bread: 'pan', chair: 'siya', window: 'ventana', flower: 'flor', bird: 'pasharo', dream: 'sonyo'
 };
 
 const sentences = [
@@ -105,9 +97,6 @@ const conversations = [
   }
 ];
 
-// ─────────────────────────────────────────────
-// STATE
-// ─────────────────────────────────────────────
 let score = 0, streak = 0, bestStreak = 0, level = 1;
 let buildIdx = 0, selected = [];
 let quizIdx = 0;
@@ -115,9 +104,6 @@ let chatConvIdx = 0, chatStep = 0;
 let speedTimer = null, speedTime = 30, speedScore = 0, speedActive = false;
 let currentScreen = 'home';
 
-// ─────────────────────────────────────────────
-// NAVIGATION
-// ─────────────────────────────────────────────
 function goTo(screen) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -134,9 +120,6 @@ function goTo(screen) {
   if (screen === 'speed') initSpeedScreen();
 }
 
-// ─────────────────────────────────────────────
-// SCORE / LEVEL
-// ─────────────────────────────────────────────
 function addScore(pts) {
   const old = level;
   score += pts;
@@ -174,9 +157,8 @@ function showLevelUp() {
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
-// ─────────────────────────────────────────────
-// MODE 1: BUILD
-// ─────────────────────────────────────────────
+
+
 function initBuild() {
   buildIdx = 0;
   selected = [];
@@ -266,9 +248,8 @@ function checkSentence() {
   }
 }
 
-// ─────────────────────────────────────────────
-// MODE 2: QUIZ
-// ─────────────────────────────────────────────
+
+
 function initQuiz() {
   quizIdx = 0;
   loadQuizQuestion();
@@ -314,9 +295,8 @@ function nextQuiz() {
   loadQuizQuestion();
 }
 
-// ─────────────────────────────────────────────
-// MODE 3: CHAT
-// ─────────────────────────────────────────────
+
+
 function startChat() {
   chatConvIdx = Math.floor(Math.random() * conversations.length);
   chatStep = 0;
@@ -331,14 +311,12 @@ function renderChatStep() {
   const step = conv.steps[chatStep];
   const win = document.getElementById('chat-window');
 
-  // NPC bubble
   const bWrap = document.createElement('div');
   bWrap.innerHTML = `<div class="bubble-sender">${conv.name}</div>
     <div class="bubble them">${step.msg}</div>`;
   win.appendChild(bWrap);
   win.scrollTop = win.scrollHeight;
 
-  // choices
   const choicesEl = document.getElementById('chat-choices');
   choicesEl.innerHTML = '';
   if (step.choices.length === 0) {
@@ -366,9 +344,8 @@ function pickChatChoice(btn, choice, conv, choicesEl, win) {
   setTimeout(() => renderChatStep(), 600);
 }
 
-// ─────────────────────────────────────────────
-// MODE 4: SPEED
-// ─────────────────────────────────────────────
+
+
 function initSpeedScreen() {
   document.getElementById('speed-end').style.display = 'none';
   document.getElementById('speed-word').style.display = 'block';
@@ -420,7 +397,7 @@ function loadSpeedWord() {
   const correctEs = vocab[correct];
   document.getElementById('speed-word').textContent = correct;
 
-  // wrong options
+
   const wrongs = Object.values(vocab).filter(v => v !== correctEs);
   shuffle(wrongs);
   const opts = shuffle([correctEs, wrongs[0], wrongs[1]]);
@@ -452,9 +429,8 @@ function checkSpeedAnswer(btn, chosen, correct) {
   }, 300);
 }
 
-// ─────────────────────────────────────────────
-// FEEDBACK
-// ─────────────────────────────────────────────
+
+
 function showFeedback(id, ok, msg) {
   const el = document.getElementById(id + '-feedback');
   el.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
@@ -465,9 +441,9 @@ function hideFeedback(id) {
   if (el) el.className = 'feedback';
 }
 
-// ─────────────────────────────────────────────
-// CONFETTI
-// ─────────────────────────────────────────────
+
+
+
 function spawnConfetti() {
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas.getContext('2d');
@@ -503,9 +479,7 @@ function spawnConfetti() {
   draw();
 }
 
-// ─────────────────────────────────────────────
-// UTIL
-// ─────────────────────────────────────────────
+
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -514,7 +488,6 @@ function shuffle(arr) {
   return arr;
 }
 
-// ─────────────────────────────────────────────
-// INIT
-// ─────────────────────────────────────────────
+
+
 updateHUDs();
