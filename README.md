@@ -19,3 +19,18 @@ Recognized for work in Ladino language preservation through the development of L
 
 ## About
 Developed by Adin Cuenca-Wertheimer as a cultural preservation project focused on making Ladino more accessible to new learners.
+
+## License
+
+Copyright © 2026 Adin Cuenca-Wertheimer. All rights reserved.
+
+This repository is publicly available for educational and
+portfolio review purposes.
+
+No permission is granted to reproduce, redistribute, modify,
+or commercially use the original source code, application design,
+branding, or educational content without prior written permission,
+except as permitted by applicable law or GitHub's Terms of Service.
+
+Third-party libraries and resources remain subject to their
+respective licenses.
