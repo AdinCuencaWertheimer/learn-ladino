@@ -32,7 +32,6 @@
 
   button, .mode-card { touch-action: manipulation; }
 
-  /* subtle tile-lattice watermark, evokes Sephardic azulejo tiling */
   body::before {
     content: '';
     position: fixed;
@@ -56,7 +55,6 @@
 
   h1, h2, h3, .display { font-family: 'Baloo 2', 'Nunito', sans-serif; }
 
-  /* ── TILE STRIP (signature motif) ── */
   .tile-strip {
     height: 8px;
     border-radius: 99px;
@@ -64,7 +62,6 @@
     opacity: 0.9;
   }
 
-  /* ── NAV ── */
   .nav {
     position: fixed;
     bottom: 0; left: 0; right: 0;
@@ -113,7 +110,6 @@
 
   @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 
-  /* ── HUD ── */
   .hud {
     display: flex;
     gap: 10px;
@@ -136,7 +132,6 @@
   .hud-chip.streak { color: var(--primary); }
   .hud-chip.level { color: var(--accent); }
 
-  /* ── HOME ── */
   .home-hero {
     text-align: center;
     padding: 32px 0 22px;
@@ -219,7 +214,6 @@
   .stat-val { font-size: 22px; font-weight: 900; font-family: 'Baloo 2', sans-serif; }
   .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
 
-  /* ── ABOUT LADINO (facts) ── */
   .about-section { margin-top: 34px; }
   .about-header { margin-bottom: 14px; }
   .about-title { font-size: 19px; font-weight: 700; }
@@ -272,7 +266,6 @@
     padding: 0 8px;
   }
 
-  /* ── SHARED GAME UI ── */
   .section-header {
     display: flex;
     align-items: center;
@@ -317,7 +310,6 @@
   }
   .prompt-text.ladino { color: var(--primary-dark); font-size: 25px; font-family: 'Baloo 2', sans-serif; }
 
-  /* sentence builder */
   .sentence-bar {
     background: var(--card-tint);
     border: 2px dashed var(--border);
@@ -381,7 +373,6 @@
   .btn-success { background: var(--success); color: #fff; }
   .btn-danger { background: var(--error); color: #fff; }
 
-  /* feedback */
   .feedback {
     border-radius: 12px;
     padding: 14px 16px;
@@ -396,7 +387,6 @@
   .feedback.correct { background: rgba(60,141,82,0.12); border: 1px solid var(--success); color: var(--success); }
   .feedback.wrong { background: rgba(196,67,43,0.12); border: 1px solid var(--error); color: var(--error); }
 
-  /* ── QUIZ ── */
   .quiz-choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
   .quiz-choice {
     background: var(--card);
@@ -430,7 +420,6 @@
     transition: width 0.4s ease;
   }
 
-  /* ── CHAT ── */
   .chat-window {
     background: var(--card-tint);
     border: 1px solid var(--border);
@@ -481,7 +470,6 @@
   .chat-choice:hover { border-color: var(--primary); background: var(--primary-glow); }
   .chat-choice.chosen { border-color: var(--primary); background: var(--primary-glow); pointer-events: none; }
 
-  /* ── SPEED ── */
   .timer-ring-wrap {
     display: flex;
     justify-content: center;
@@ -542,7 +530,6 @@
     color: var(--primary-dark);
   }
 
-  /* ── SHAKE ── */
   .shake { animation: shake 0.35s ease; }
   @keyframes shake {
     0%,100%{transform:translateX(0);}
@@ -552,7 +539,6 @@
     80%{transform:translateX(6px);}
   }
 
-  /* ── CONFETTI ── */
   #confetti-canvas {
     position: fixed;
     top: 0; left: 0;
@@ -561,7 +547,6 @@
     z-index: 9999;
   }
 
-  /* ── LEVEL UP ── */
   .level-up-toast {
     position: fixed;
     top: 50%; left: 50%;
@@ -580,14 +565,12 @@
   .level-up-toast .lu-title { font-size: 23px; font-weight: 800; color: var(--primary-dark); margin: 8px 0 4px; font-family: 'Baloo 2', sans-serif; }
   .level-up-toast .lu-sub { color: var(--muted); font-size: 14px; font-weight: 700; }
 
-  /* ── RESPONSIVE ── */
   @media (max-width: 360px) {
     .logo { font-size: 32px; }
     .speed-word { font-size: 28px; }
     .prompt-text.ladino { font-size: 21px; }
   }
 
-  /* tablet and up */
   @media (min-width: 640px) {
     .app { max-width: 640px; padding-bottom: 112px; }
     .home-hero { padding: 44px 0 28px; }
@@ -597,7 +580,6 @@
     .fact-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   }
 
-  /* desktop / large iPad landscape */
   @media (min-width: 960px) {
     .app { max-width: 800px; }
     .mode-grid { grid-template-columns: repeat(4, 1fr); }
@@ -606,7 +588,7 @@
     .chat-window { min-height: 320px; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
+    @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.001ms !important;
       animation-iteration-count: 1 !important;
@@ -614,7 +596,6 @@
     }
   }
 
-  /* ── PROFESSIONAL ICON SYSTEM ── */
   .icon { width: 20px; height: 20px; display: inline-block; vertical-align: middle; flex: 0 0 auto; }
   .icon-lg { width: 26px; height: 26px; }
   .icon-xl { width: 34px; height: 34px; }
